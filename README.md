@@ -99,6 +99,89 @@ class MyApp extends StatelessWidget {
 }
 ```
 
+## Keyboard Types and TextInputAction
+
+Different `keyboardType` options can be configured on TextFields to show specialized keyboards on mobile devices. The `textInputAction` property controls what appears on the keyboard's action button (e.g., "Next", "Search", "Done").
+
+### How textInputAction Works
+
+`textInputAction` defines the action button behavior:
+- `TextInputAction.next` — Shows "Next" button; typically used to move to the next field.
+- `TextInputAction.search` — Shows "Search" button; often triggers a search or submit action via `onSubmitted`.
+- `TextInputAction.done` — Shows "Done" button; indicates the last or final input.
+
+You can respond to the action using the `onSubmitted` callback:
+
+```dart
+TextField(
+  textInputAction: TextInputAction.search,
+  onSubmitted: (value) {
+    print('Search triggered: $value');
+  },
+)
+```
+
+### Example: Different Keyboard Types
+
+```dart
+class KeyboardTypesPage extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(),
+      body: ListView(
+        padding: const EdgeInsets.all(25),
+        children: [
+          // Email keyboard
+          const TextField(
+            keyboardType: TextInputType.emailAddress,
+            decoration: InputDecoration(
+              label: Text('Email'),
+              border: OutlineInputBorder(),
+            ),
+            textInputAction: TextInputAction.next,
+          ),
+          const SizedBox(height: 20),
+          // Phone keyboard
+          const TextField(
+            keyboardType: TextInputType.phone,
+            decoration: InputDecoration(
+              label: Text('Phone'),
+              border: OutlineInputBorder(),
+            ),
+          ),
+          const SizedBox(height: 20),
+          // Decimal number keyboard
+          const TextField(
+            keyboardType: TextInputType.numberWithOptions(decimal: true),
+            decoration: InputDecoration(
+              label: Text('Price'),
+              border: OutlineInputBorder(),
+            ),
+            textInputAction: TextInputAction.next,
+          ),
+          const SizedBox(height: 20),
+          // Name with search action
+          TextField(
+            autocorrect: false,
+            enableSuggestions: false,
+            keyboardType: TextInputType.name,
+            decoration: const InputDecoration(
+              label: Text('Name'),
+              border: OutlineInputBorder(),
+            ),
+            textInputAction: TextInputAction.search,
+            onSubmitted: (_) {
+              print('✅ Search action triggered');
+            },
+          ),
+        ],
+      ),
+    );
+  }
+}
+```
+
 ## Resources
 
 - [Flutter desde Cero: Guía Completa Arquitectura Limpia](https://www.udemy.com/course/flutter-desde-cero-darwin-morocho/) - A comprehensive Flutter course by Darwin Morocho that covers clean architecture principles and modern Flutter development practices. This project is developed as part of this learning course.
