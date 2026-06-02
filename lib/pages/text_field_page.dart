@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:inputs/constants/countries.dart';
+import 'package:inputs/models/country.dart';
 
 class TextFieldPage extends StatefulWidget {
   const TextFieldPage({super.key});
@@ -8,10 +10,48 @@ class TextFieldPage extends StatefulWidget {
 }
 
 class _TextFieldPageState extends State<TextFieldPage> {
+  late final List<Country> _countries;
+  String _query = '';
+
+  @override
+  void initState() {
+    super.initState();
+    _countries = countries.map(
+      (e) => Country.fromJson(e),
+    ).toList();
+  }
+
   @override
   Widget build(BuildContext context) {
+    late final List<Country> filteredList;
+    if (_query.isEmpty) {
+      filteredList = _countries;
+    } else {
+      filteredList = _countries.where(
+        (e) => e.name.toLowerCase().contains(
+              _query.toLowerCase()
+            ),
+      ).toList();
+    }
+
     return Scaffold(
-      appBar: AppBar(),
+      appBar: AppBar(
+        title: TextField(
+          onChanged: (text) {
+            _query = text;
+            setState(() {});
+          },
+        ),
+      ),
+      body: ListView.builder(
+        itemBuilder: (_, index) {
+          final country = filteredList[index];
+          return ListTile(
+            title: Text(country.name),
+          );
+        },
+        itemCount: filteredList.length,
+      ),
     );
   }
 }
