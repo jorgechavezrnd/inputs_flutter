@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:inputs/app_routes.dart';
+import 'package:inputs/utils/material_color_generator.dart';
 
 void main() {
   runApp(const MyApp());
@@ -21,7 +22,11 @@ class MyApp extends StatelessWidget {
       child: MaterialApp(
         title: 'Flutter Demo',
         theme: ThemeData(
-          primarySwatch: Colors.blue,
+          colorScheme: .fromSeed(
+            seedColor: generateMaterialColor(
+              const Color(0xFF00C853)
+            ),
+          ),
         ),
         home: const HomePage(),
         routes: appRoutes,
