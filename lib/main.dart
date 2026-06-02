@@ -24,7 +24,7 @@ class MyApp extends StatelessWidget {
         theme: ThemeData(
           colorScheme: .fromSeed(
             seedColor: generateMaterialColor(
-              const Color(0xFF00C853)
+              const Color(0xFF00C853),
             ),
           ),
         ),
