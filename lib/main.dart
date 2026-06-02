@@ -10,13 +10,22 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Flutter Demo',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
+    return GestureDetector(
+      onTap: () {
+        final focus = FocusScope.of(context);
+        final focusedChild = focus.focusedChild;
+        if (focusedChild != null && !focusedChild.hasPrimaryFocus) {
+          focusedChild.unfocus();
+        }
+      },
+      child: MaterialApp(
+        title: 'Flutter Demo',
+        theme: ThemeData(
+          primarySwatch: Colors.blue,
+        ),
+        home: const HomePage(),
+        routes: appRoutes,
       ),
-      home: const HomePage(),
-      routes: appRoutes,
     );
   }
 }
