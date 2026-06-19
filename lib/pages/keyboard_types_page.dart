@@ -14,16 +14,15 @@ class KeyboardTypesPage extends StatelessWidget {
             keyboardType: TextInputType.emailAddress,
             decoration: InputDecoration(
               label: Text('Email'),
-              border: OutlineInputBorder(),
             ),
             textInputAction: TextInputAction.next,
           ),
           const SizedBox(height: 20),
           const TextField(
+            enabled: false,
             keyboardType: TextInputType.phone,
             decoration: InputDecoration(
               label: Text('Phone'),
-              border: OutlineInputBorder(),
             ),
           ),
           const SizedBox(height: 20),
@@ -34,7 +33,6 @@ class KeyboardTypesPage extends StatelessWidget {
             ),
             decoration: InputDecoration(
               label: Text('Price'),
-              border: OutlineInputBorder(),
             ),
             textInputAction: TextInputAction.next,
           ),
@@ -45,12 +43,18 @@ class KeyboardTypesPage extends StatelessWidget {
             keyboardType: TextInputType.name,
             decoration: const InputDecoration(
               label: Text('Name'),
-              border: OutlineInputBorder(),
+              enabledBorder: OutlineInputBorder(
+                borderSide: BorderSide(width: 1),
+              ),
             ),
             textInputAction: TextInputAction.search,
             onSubmitted: (_) {
               print('✅');
             },
+          ),
+          ElevatedButton(
+            onPressed: () {},
+            child: const Text('send'),
           ),
         ],
       ),

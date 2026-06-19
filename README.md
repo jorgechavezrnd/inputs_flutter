@@ -182,6 +182,90 @@ class KeyboardTypesPage extends StatelessWidget {
 }
 ```
 
+## App Theme Function and InputDecoration Override
+
+The app theme is centralized in `app_theme.dart` using `getThemeData`, and then applied globally from `main.dart`. This keeps style definitions in one place and makes it easier to maintain consistent input styles.
+
+### Theme Function in app_theme.dart
+
+```dart
+import 'package:flutter/material.dart';
+import 'package:inputs/utils/material_color_generator.dart';
+
+ThemeData getThemeData(BuildContext context) {
+  return ThemeData(
+    primarySwatch: generateMaterialColor(
+      const Color(0xFF00C853),
+    ),
+    colorScheme: const ColorScheme.light(
+      primary: Colors.red,
+    ),
+    hintColor: Colors.black,
+    inputDecorationTheme: const InputDecorationTheme(
+      focusedBorder: OutlineInputBorder(
+        borderSide: BorderSide(
+          width: 2,
+          color: Colors.amber,
+        ),
+      ),
+      disabledBorder: OutlineInputBorder(
+        borderSide: BorderSide(
+          width: 2,
+          color: Colors.black12,
+        ),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderSide: BorderSide(width: 2),
+      ),
+    ),
+  );
+}
+```
+
+### How It Is Used in main.dart
+
+```dart
+import 'package:flutter/material.dart';
+import 'package:inputs/app_routes.dart';
+import 'package:inputs/utils/app_theme.dart';
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Flutter Demo',
+      theme: getThemeData(context),
+      home: const HomePage(),
+      routes: appRoutes,
+    );
+  }
+}
+```
+
+### Overriding InputDecoration in keyboard_types_page.dart
+
+Global `inputDecorationTheme` is applied by default, but you can override a field style locally by defining `decoration` in a specific TextField.
+
+```dart
+TextField(
+  autocorrect: false,
+  enableSuggestions: false,
+  keyboardType: TextInputType.name,
+  decoration: const InputDecoration(
+    label: Text('Name'),
+    enabledBorder: OutlineInputBorder(
+      borderSide: BorderSide(width: 1),
+    ),
+  ),
+  textInputAction: TextInputAction.search,
+  onSubmitted: (_) {
+    print('✅');
+  },
+)
+```
+
 ## Resources
 
 - [Flutter desde Cero: Guía Completa Arquitectura Limpia](https://www.udemy.com/course/flutter-desde-cero-darwin-morocho/) - A comprehensive Flutter course by Darwin Morocho that covers clean architecture principles and modern Flutter development practices. This project is developed as part of this learning course.
