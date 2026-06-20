@@ -333,3 +333,6 @@ class _TextFieldPageState extends State<TextFieldPage> {
 - [Flutter desde Cero: Guía Completa Arquitectura Limpia](https://www.udemy.com/course/flutter-desde-cero-darwin-morocho/) - A comprehensive Flutter course by Darwin Morocho that covers clean architecture principles and modern Flutter development practices. This project is developed as part of this learning course.
 - [Material Widgets Catalog](https://docs.flutter.dev/ui/widgets/material) - Official Flutter documentation for Material Design widgets, components, and usage examples.
 - [Material Colors](https://materialui.co/colors/) - Color palette reference you can use to choose Material color options for the `primarySwatch` field.
+- [DartPad](https://dartpad.dev/) - Online editor to quickly write, run, and share Dart and Flutter code snippets in the browser.
+- [RegExr: Learn, Build, & Test RegEx](https://regexr.com/) - Interactive tool to learn regex syntax and test pattern matches with explanations.
+- [regex101: build, test, and debug regex](https://regex101.com/) - Advanced regex tester with detailed match breakdowns, flavor selection, and debugging tools.
