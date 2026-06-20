@@ -10,8 +10,8 @@ class TextFieldPage extends StatefulWidget {
 }
 
 class _TextFieldPageState extends State<TextFieldPage> {
+  final _textEditingController = TextEditingController();
   late final List<Country> _countries;
-  String _query = '';
 
   @override
   void initState() {
@@ -19,17 +19,25 @@ class _TextFieldPageState extends State<TextFieldPage> {
     _countries = countries.map(
       (e) => Country.fromJson(e),
     ).toList();
+    _textEditingController.text = 'Ec';
+  }
+
+  @override
+  void dispose() {
+    _textEditingController.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    final query = _textEditingController.text;
     late final List<Country> filteredList;
-    if (_query.isEmpty) {
+    if (query.isEmpty) {
       filteredList = _countries;
     } else {
       filteredList = _countries.where(
         (e) => e.name.toLowerCase().contains(
-              _query.toLowerCase()
+              query.toLowerCase()
             ),
       ).toList();
     }
@@ -39,22 +47,26 @@ class _TextFieldPageState extends State<TextFieldPage> {
         iconTheme: const IconThemeData(color: Colors.black),
         backgroundColor: Colors.white,
         title: TextField(
-          onChanged: (text) {
-            _query = text;
+          controller: _textEditingController,
+          onChanged: (_) {
             setState(() {});
           },
-          decoration: const InputDecoration(
+          decoration: InputDecoration(
             hintText: 'Search ...',
-            prefixIcon: Icon(
+            prefixIcon: const Icon(
               Icons.search,
             ),
-            suffixIcon: Icon(
-              Icons.clear,
+            suffixIcon: IconButton(
+              onPressed: () {
+                _textEditingController.text = '';
+                FocusScope.of(context).unfocus();
+              },
+              icon: const Icon(Icons.clear),
             ),
-            hintStyle: TextStyle(
+            hintStyle: const TextStyle(
               color: Colors.black26,
             ),
-            contentPadding: EdgeInsets.symmetric(
+            contentPadding: const EdgeInsets.symmetric(
               horizontal: 10,
               vertical: 12,
             ),

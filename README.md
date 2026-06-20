@@ -266,6 +266,68 @@ TextField(
 )
 ```
 
+## TextEditingController Example
+
+In `text_field_page.dart`, a `TextEditingController` is used to read, update, and clear the search text. This gives direct control of the TextField value and allows features like setting an initial query and clearing input from a button.
+
+```dart
+class _TextFieldPageState extends State<TextFieldPage> {
+  final _textEditingController = TextEditingController();
+  late final List<Country> _countries;
+
+  @override
+  void initState() {
+    super.initState();
+    _countries = countries.map((e) => Country.fromJson(e)).toList();
+    _textEditingController.text = 'Ec';
+  }
+
+  @override
+  void dispose() {
+    _textEditingController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final query = _textEditingController.text;
+    final filteredList = query.isEmpty
+        ? _countries
+        : _countries
+            .where((e) => e.name.toLowerCase().contains(query.toLowerCase()))
+            .toList();
+
+    return Scaffold(
+      appBar: AppBar(
+        title: TextField(
+          controller: _textEditingController,
+          onChanged: (_) {
+            setState(() {});
+          },
+          decoration: InputDecoration(
+            hintText: 'Search ...',
+            prefixIcon: const Icon(Icons.search),
+            suffixIcon: IconButton(
+              onPressed: () {
+                _textEditingController.text = '';
+                FocusScope.of(context).unfocus();
+              },
+              icon: const Icon(Icons.clear),
+            ),
+          ),
+        ),
+      ),
+      body: ListView.builder(
+        itemCount: filteredList.length,
+        itemBuilder: (_, index) => ListTile(
+          title: Text(filteredList[index].name),
+        ),
+      ),
+    );
+  }
+}
+```
+
 ## Resources
 
 - [Flutter desde Cero: Guía Completa Arquitectura Limpia](https://www.udemy.com/course/flutter-desde-cero-darwin-morocho/) - A comprehensive Flutter course by Darwin Morocho that covers clean architecture principles and modern Flutter development practices. This project is developed as part of this learning course.
