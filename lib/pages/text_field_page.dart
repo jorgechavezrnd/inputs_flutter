@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:inputs/constants/countries.dart';
 import 'package:inputs/models/country.dart';
 import 'package:flutter/services.dart';
+import 'package:inputs/utils/capitalize_input_formatter.dart';
 
 class TextFieldPage extends StatefulWidget {
   const TextFieldPage({super.key});
@@ -51,8 +52,9 @@ class _TextFieldPageState extends State<TextFieldPage> {
           controller: _textEditingController,
           inputFormatters: [
             FilteringTextInputFormatter.allow(
-              RegExp(r'([A-Z]|[a-z])'),
+              RegExp(r'[a-zA-Z\s]*$'),
             ),
+            CapitalizeInputFormatter(),
           ],
           onChanged: (_) {
             setState(() {});

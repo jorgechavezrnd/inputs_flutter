@@ -7,7 +7,7 @@ ThemeData getThemeData(BuildContext context) {
       const Color(0xFF00C853),
     ),
     colorScheme: const ColorScheme.light(
-      primary: Colors.red,
+      primary: Colors.blueAccent,
     ),
     hintColor: Colors.black,
     inputDecorationTheme: const InputDecorationTheme(

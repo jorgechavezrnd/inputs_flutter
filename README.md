@@ -350,6 +350,59 @@ TextField(
 )
 ```
 
+## Custom Input Formatter Example
+
+In `capitalize_input_formatter.dart`, a custom formatter called `CapitalizeInputFormatter` is implemented to automatically capitalize the first character while the user types.
+
+```dart
+import 'package:flutter/services.dart';
+
+class CapitalizeInputFormatter extends TextInputFormatter {
+  @override
+  TextEditingValue formatEditUpdate(_, TextEditingValue newValue) {
+    final text = newValue.text.trim();
+
+    if (text.isEmpty) {
+      return newValue;
+    }
+
+    final newText = '${text[0].toUpperCase()}${text.substring(1, text.length)}';
+
+    return newValue.copyWith(
+      text: newText,
+      selection: TextSelection(
+        baseOffset: newText.length,
+        extentOffset: newText.length,
+      ),
+      composing: TextRange(
+        start: 0,
+        end: newText.length,
+      ),
+    );
+  }
+}
+```
+
+This formatter is used in `text_field_page.dart` together with `FilteringTextInputFormatter`:
+
+```dart
+import 'package:flutter/services.dart';
+import 'package:inputs/utils/capitalize_input_formatter.dart';
+
+TextField(
+  controller: _textEditingController,
+  inputFormatters: [
+    FilteringTextInputFormatter.allow(
+      RegExp(r'[a-zA-Z\s]*$'),
+    ),
+    CapitalizeInputFormatter(),
+  ],
+  onChanged: (_) {
+    setState(() {});
+  },
+)
+```
+
 ## Resources
 
 - [Flutter desde Cero: Guía Completa Arquitectura Limpia](https://www.udemy.com/course/flutter-desde-cero-darwin-morocho/) - A comprehensive Flutter course by Darwin Morocho that covers clean architecture principles and modern Flutter development practices. This project is developed as part of this learning course.
