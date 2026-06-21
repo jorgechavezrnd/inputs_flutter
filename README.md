@@ -328,6 +328,28 @@ class _TextFieldPageState extends State<TextFieldPage> {
 }
 ```
 
+## Input Formatters Example
+
+In `text_field_page.dart`, `inputFormatters` are used to control which characters are allowed while typing in the search TextField.
+
+This example uses `FilteringTextInputFormatter.allow` with a regular expression so the input accepts only letters (`A-Z` and `a-z`) and blocks numbers or special characters.
+
+```dart
+import 'package:flutter/services.dart';
+
+TextField(
+  controller: _textEditingController,
+  inputFormatters: [
+    FilteringTextInputFormatter.allow(
+      RegExp(r'([A-Z]|[a-z])'),
+    ),
+  ],
+  onChanged: (_) {
+    setState(() {});
+  },
+)
+```
+
 ## Resources
 
 - [Flutter desde Cero: Guía Completa Arquitectura Limpia](https://www.udemy.com/course/flutter-desde-cero-darwin-morocho/) - A comprehensive Flutter course by Darwin Morocho that covers clean architecture principles and modern Flutter development practices. This project is developed as part of this learning course.
