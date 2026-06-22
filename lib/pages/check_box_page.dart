@@ -32,8 +32,14 @@ remaining essentially unchanged. It was popularised thanks to these sheets and m
 with desktop publishing software including versions of Lorem Ipsum.
 '''
                 ),
-                Checkbox(
+                CheckboxListTile(
                   value: _checked,
+                  contentPadding: EdgeInsets.zero,
+                  controlAffinity: ListTileControlAffinity.leading,
+                  visualDensity: VisualDensity.compact,
+                  title: const Text(
+                    'Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
+                  ),
                   onChanged: (value) {
                     if (value != null) {
                       setState(() {

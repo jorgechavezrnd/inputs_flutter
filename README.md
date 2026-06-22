@@ -492,6 +492,37 @@ Checkbox(
 )
 ```
 
+### CheckboxListTile Example
+
+`CheckboxListTile` combines a checkbox with a list tile, making it ideal for displaying checkbox options with descriptive text. In `check_box_page.dart`, it's used to show a long text description alongside the checkbox.
+
+Key properties:
+- `value` — The current checkbox state.
+- `controlAffinity` — Position of the checkbox (`leading`, `trailing`, or `platform`).
+- `visualDensity` — Controls spacing; `VisualDensity.compact` removes extra padding.
+- `contentPadding` — Custom padding for the tile content.
+- `title` — The label or description text.
+- `onChanged` — Callback when the checkbox state changes.
+
+```dart
+CheckboxListTile(
+  value: _checked,
+  contentPadding: EdgeInsets.zero,
+  controlAffinity: ListTileControlAffinity.leading,
+  visualDensity: VisualDensity.compact,
+  title: const Text(
+    'Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
+  ),
+  onChanged: (value) {
+    if (value != null) {
+      setState(() {
+        _checked = value;
+      });
+    }
+  },
+)
+```
+
 ## Resources
 
 - [Flutter desde Cero: Guía Completa Arquitectura Limpia](https://www.udemy.com/course/flutter-desde-cero-darwin-morocho/) - A comprehensive Flutter course by Darwin Morocho that covers clean architecture principles and modern Flutter development practices. This project is developed as part of this learning course.
