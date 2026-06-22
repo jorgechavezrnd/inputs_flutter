@@ -42,5 +42,13 @@ ThemeData getThemeData(BuildContext context) {
         Colors.pinkAccent,
       ),
     ),
+    switchTheme: SwitchThemeData(
+      thumbColor: WidgetStateProperty.all(
+        Colors.amber
+      ),
+      trackColor: WidgetStateProperty.all(
+        Colors.amber.shade900,
+      ),
+    ),
   );
 }

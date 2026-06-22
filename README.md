@@ -668,6 +668,66 @@ RadioListTile<String>(
 
 The `RadioGroup` widget wraps all options and manages the shared `groupValue`, ensuring only one option is selected at a time.
 
+## Switch Example
+
+In `check_box_page.dart`, a `SwitchListTile` is used to enable or disable a boolean value with a label. It is bound to the same `_checked` state used in the page, so toggling the switch updates the UI immediately.
+
+```dart
+SwitchListTile(
+  value: _checked,
+  inactiveThumbColor: Colors.blueGrey.shade100,
+  title: const Text('push notifications'),
+  onChanged: (value) {
+    setState(() {
+      _checked = value;
+    });
+  },
+)
+```
+
+### SwitchListTile Properties Used
+
+- `value` — Current switch state.
+- `title` — Label displayed next to the switch.
+- `onChanged` — Callback that updates state when toggled.
+- `inactiveThumbColor` — Local override for the thumb color when the switch is off.
+
+### Global Switch Style in app_theme.dart
+
+You can define a global style for switches using `switchTheme` inside `ThemeData`.
+
+```dart
+ThemeData getThemeData(BuildContext context) {
+  return ThemeData(
+    switchTheme: SwitchThemeData(
+      thumbColor: WidgetStateProperty.all(
+        Colors.amber,
+      ),
+      trackColor: WidgetStateProperty.all(
+        Colors.amber.shade900,
+      ),
+    ),
+  );
+}
+```
+
+### Local Override in check_box_page.dart
+
+Even with a global `switchTheme`, you can override style in a specific switch. In this page, the switch overrides the off-state thumb color locally:
+
+```dart
+SwitchListTile(
+  value: _checked,
+  inactiveThumbColor: Colors.blueGrey.shade100,
+  title: const Text('push notifications'),
+  onChanged: (value) {
+    setState(() {
+      _checked = value;
+    });
+  },
+)
+```
+
 ## Resources
 
 - [Flutter desde Cero: Guía Completa Arquitectura Limpia](https://www.udemy.com/course/flutter-desde-cero-darwin-morocho/) - A comprehensive Flutter course by Darwin Morocho that covers clean architecture principles and modern Flutter development practices. This project is developed as part of this learning course.

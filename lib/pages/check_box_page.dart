@@ -64,6 +64,18 @@ with desktop publishing software including versions of Lorem Ipsum.
                     }
                   },
                 ),
+                const Divider(),
+                SwitchListTile(
+                  value: _checked,
+                  inactiveThumbColor: Colors.blueGrey.shade100,
+                  title: const Text('push notifications'),
+                  onChanged: (value) {
+                    setState(() {
+                      _checked = value;
+                    });
+                  },
+                ),
+                const Divider(),
                 MaterialButton(
                   onPressed: _checked ? () {} : null,
                   child: const Text('Next'),
