@@ -903,6 +903,72 @@ class _CalendarPageState extends State<CalendarPage> {
 - `onDateChanged` — Callback triggered when the selected date changes.
 - `selectableDayPredicate` — Function to enable or disable specific days.
 
+### showDatePicker Example
+
+In `calendar_page.dart`, `showDatePicker` is used from the AppBar action to open a Material date picker dialog. If the user selects a date, the page updates `_date` with `setState()`.
+
+```dart
+void _selectDate() async {
+  final date = await showDatePicker(
+    context: context,
+    initialDate: _date,
+    builder: (_, child) => WillPopScope(
+      child: child!,
+      onWillPop: () async => false,
+    ),
+    firstDate: DateTime(1900, 5),
+    lastDate: DateTime.now(),
+    initialEntryMode: DatePickerEntryMode.input,
+  );
+
+  if (date != null) {
+    setState(() {
+      _date = date;
+    });
+  }
+}
+```
+
+Key properties used in this example:
+- `initialDate` — Initial date shown when dialog opens.
+- `firstDate` and `lastDate` — Allowed date range.
+- `initialEntryMode` — Starts in text input mode.
+- `builder` — Wraps the dialog to customize behavior.
+
+### showTimePicker Example
+
+The same page also uses `showTimePicker` to open a time picker dialog. In this example, labels and action button texts are customized.
+
+```dart
+void _selectTime() async {
+  final timeOfDay = await showTimePicker(
+    context: context,
+    builder: (_, child) {
+      return WillPopScope(
+        child: child!,
+        onWillPop: () async => false,
+      );
+    },
+    initialTime: const TimeOfDay(hour: 0, minute: 0),
+    hourLabelText: 'hora',
+    minuteLabelText: 'minutos',
+    cancelText: 'Cancelar',
+    confirmText: 'Aceptar',
+    initialEntryMode: TimePickerEntryMode.input,
+  );
+
+  if (timeOfDay != null) {
+    print(timeOfDay);
+  }
+}
+```
+
+Key properties used in this example:
+- `initialTime` — Initial selected time.
+- `hourLabelText` and `minuteLabelText` — Custom field labels.
+- `cancelText` and `confirmText` — Custom button text.
+- `initialEntryMode` — Starts in text input mode.
+
 ## CupertinoDatePicker Example
 
 In `cupertino_calendar_page.dart`, `CupertinoDatePicker` is used to select a date with an iOS-style picker. Unlike the Material `CalendarDatePicker`, it uses a scrollable wheel interface.

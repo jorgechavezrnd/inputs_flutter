@@ -28,6 +28,14 @@ class _CalendarPageState extends State<CalendarPage> {
       appBar: AppBar(
         actions: [
           IconButton(
+            onPressed: _selectTime,
+            icon: const Icon(Icons.watch),
+          ),
+          IconButton(
+            onPressed: _selectDate,
+            icon: const Icon(Icons.calendar_month),
+          ),
+          IconButton(
             onPressed: _save,
             icon: const Icon(Icons.save),
           ),
@@ -35,6 +43,7 @@ class _CalendarPageState extends State<CalendarPage> {
       ),
       body: SafeArea(
         child: CalendarDatePicker(
+          key: ValueKey(_date),
           initialDate: _date,
           firstDate: DateTime(1900, 5),
           lastDate: DateTime.now(),
@@ -58,5 +67,47 @@ class _CalendarPageState extends State<CalendarPage> {
       print(_date);
     }
     Navigator.pop(context);
+  }
+
+  void _selectDate() async {
+    final date = await showDatePicker(
+      context: context,
+      initialDate: _date,
+      builder: (_, child) => WillPopScope(
+        child: child!,
+        onWillPop: () async => false,
+      ),
+      firstDate: DateTime(1900, 5),
+      lastDate: DateTime.now(),
+      initialEntryMode: DatePickerEntryMode.input,
+    );
+
+    if (date != null) {
+      setState(() {
+        _date = date;
+      });
+    }
+  }
+
+  void _selectTime() async {
+    final timeOfDay = await showTimePicker(
+      context: context,
+      builder: (_, child) {
+        return WillPopScope(
+          child: child!,
+          onWillPop: () async => false,
+        );
+      },
+      initialTime: const TimeOfDay(hour: 0, minute: 0),
+      hourLabelText: 'hora',
+      minuteLabelText: 'minutos',
+      cancelText: 'Cancelar',
+      confirmText: 'Aceptar',
+      initialEntryMode: TimePickerEntryMode.input,
+    );
+
+    if (timeOfDay != null) {
+      print(timeOfDay);
+    }
   }
 }
