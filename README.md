@@ -523,6 +523,108 @@ CheckboxListTile(
 )
 ```
 
+## Radio Example
+
+In `radio_page.dart`, `Radio` widgets are used to present mutually exclusive options where only one selection can be active at a time. The `RadioGroup` widget groups multiple `Radio` elements together and manages a shared `groupValue` to track the current selection.
+
+State management uses `String?` properties (e.g., `_better` and `_gender`) to store the selected value. When a radio button is selected, the `onChanged` callback updates the state with `setState()`.
+
+```dart
+class _RadioPageState extends State<RadioPage> {
+  String? _better;
+  String? _gender;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(),
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.all(15),
+          children: [
+            const Text('Witch is better?'),
+            RadioGroup(
+              groupValue: _better,
+              onChanged: (value) {
+                setState(() {
+                  _better = value;
+                });
+              },
+              child: const Column(
+                children: [
+                  Row(
+                    children: [
+                      Radio<String>(
+                        value: 'flutter',
+                      ),
+                      Text('flutter'),
+                    ],
+                  ),
+                  Row(
+                    children: [
+                      Radio<String>(
+                        value: 'react native',
+                      ),
+                      Text('react native'),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            const Divider(),
+            const Text('What is your gender?'),
+            RadioGroup(
+              groupValue: _gender,
+              onChanged: (value) {
+                setState(() {
+                  _gender = value;
+                });
+              },
+              child: const Column(
+                children: [
+                  Row(
+                    children: [
+                      Radio<String>(
+                        value: 'male',
+                      ),
+                      Text('male'),
+                    ],
+                  ),
+                  Row(
+                    children: [
+                      Radio<String>(
+                        value: 'female',
+                      ),
+                      Text('female'),
+                    ],
+                  ),
+                  Row(
+                    children: [
+                      Radio<String>(
+                        value: 'other',
+                      ),
+                      Text('other'),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+```
+
+### Key Radio Properties
+
+- `value` — The value this radio button represents (must match the type of `groupValue`).
+- `groupValue` — The currently selected value in the radio group (passed from parent).
+- `onChanged` — Callback triggered when this radio is selected.
+
+Each `Radio<T>` is typically paired with a label (like `Text`) in a row. The `RadioGroup` widget wraps the radio buttons and manages the `groupValue` state, ensuring only one radio button is selected at a time.
+
 ## Resources
 
 - [Flutter desde Cero: Guía Completa Arquitectura Limpia](https://www.udemy.com/course/flutter-desde-cero-darwin-morocho/) - A comprehensive Flutter course by Darwin Morocho that covers clean architecture principles and modern Flutter development practices. This project is developed as part of this learning course.
