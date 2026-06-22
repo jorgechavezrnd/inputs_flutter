@@ -732,7 +732,7 @@ SwitchListTile(
 
 In `slider_page.dart`, a `Slider` is used to select a numeric value in a range. The selected value is stored in a `double` state variable (`_value`) and updated with `setState()` inside `onChanged`.
 
-The example configures a range from `10` to `100`, uses `divisions: 90` for step-by-step values, and displays the current value with the `label` property.
+This version wraps the slider with `RotatedBox(quarterTurns: 3)` to display it vertically instead of horizontally.
 
 ```dart
 class _SliderPageState extends State<SliderPage> {
@@ -747,17 +747,29 @@ class _SliderPageState extends State<SliderPage> {
           width: double.infinity,
           child: Column(
             children: [
-              Slider(
-                value: _value,
-                label: _value.toString(),
-                min: 10,
-                max: 100,
-                divisions: 90,
-                onChanged: (value) {
-                  setState(() {
-                    _value = value.floorToDouble();
-                  });
-                },
+              Row(
+                children: [
+                  const SizedBox(width: 30),
+                  SizedBox(
+                    height: 200,
+                    child: RotatedBox(
+                      quarterTurns: 3,
+                      child: Slider(
+                        value: _value,
+                        label: _value.toString(),
+                        min: 10,
+                        max: 100,
+                        divisions: 90,
+                        onChanged: (value) {
+                          setState(() {
+                            _value = value.floorToDouble();
+                          });
+                        },
+                      ),
+                    ),
+                  ),
+                  const Text('lala'),
+                ],
               ),
             ],
           ),
@@ -775,6 +787,7 @@ class _SliderPageState extends State<SliderPage> {
 - `divisions` — Number of discrete intervals between `min` and `max`.
 - `label` — Text shown while dragging the slider thumb.
 - `onChanged` — Callback triggered when the value changes.
+- `RotatedBox` with `quarterTurns: 3` — Rotates the slider to a vertical orientation.
 
 ## Resources
 

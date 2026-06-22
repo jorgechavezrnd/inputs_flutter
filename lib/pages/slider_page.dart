@@ -19,17 +19,29 @@ class _SliderPageState extends State<SliderPage> {
           width: double.infinity,
           child: Column(
             children: [
-              Slider(
-                value: _value,
-                label: _value.toString(),
-                min: 10,
-                max: 100,
-                divisions: 90,
-                onChanged: (value) {
-                  setState(() {
-                    _value = value.floorToDouble();
-                  });
-                },
+              Row(
+                children: [
+                  const SizedBox(width: 30),
+                  SizedBox(
+                    height: 200,
+                    child: RotatedBox(
+                      quarterTurns: 3,
+                      child: Slider(
+                        value: _value,
+                        label: _value.toString(),
+                        min: 10,
+                        max: 100,
+                        divisions: 90,
+                        onChanged: (value) {
+                          setState(() {
+                            _value = value.floorToDouble();
+                          });
+                        },
+                      ),
+                    ),
+                  ),
+                  const Text('lala'),
+                ],
               ),
             ],
           ),
