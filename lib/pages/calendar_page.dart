@@ -13,9 +13,13 @@ class _CalendarPageState extends State<CalendarPage> {
   @override
   void initState() {
     super.initState();
-
-    _initialDate = DateTime(1993, 2, 10);
+    _initialDate = DateTime(1993, 2, 13);
     _date = _initialDate;
+
+    while (!_selectableDayPredicate(_initialDate)) {
+      _initialDate = _initialDate.add(const Duration(days: 1));
+      _date = _initialDate;
+    }
   }
 
   @override
@@ -34,12 +38,18 @@ class _CalendarPageState extends State<CalendarPage> {
           initialDate: _date,
           firstDate: DateTime(1900, 5),
           lastDate: DateTime.now(),
+          // initialCalendarMode: DatePickerMode.year,
           onDateChanged: (date) {
             _date = date;
           },
+          selectableDayPredicate: _selectableDayPredicate,
         ),
       ),
     );
+  }
+
+  bool _selectableDayPredicate(DateTime date) {
+    return date.weekday != 6 && date.weekday != 7;
   }
 
   void _save() {

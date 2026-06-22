@@ -836,6 +836,73 @@ SliderTheme(
 - `onChanged` — Callback triggered when the value changes.
 - `RotatedBox` with `quarterTurns: 3` — Rotates the slider to a vertical orientation.
 
+## CalendarDatePicker Example
+
+In `calendar_page.dart`, `CalendarDatePicker` is used to select a date within a defined range. The page initializes with a default date and updates the selected value every time the user picks a new day.
+
+This example also uses `selectableDayPredicate` to disable weekends, and adjusts the initial date in `initState` until it matches a valid selectable day.
+
+```dart
+class _CalendarPageState extends State<CalendarPage> {
+  late DateTime _initialDate, _date;
+
+  @override
+  void initState() {
+    super.initState();
+    _initialDate = DateTime(1993, 2, 13);
+    _date = _initialDate;
+
+    while (!_selectableDayPredicate(_initialDate)) {
+      _initialDate = _initialDate.add(const Duration(days: 1));
+      _date = _initialDate;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        actions: [
+          IconButton(
+            onPressed: _save,
+            icon: const Icon(Icons.save),
+          ),
+        ],
+      ),
+      body: SafeArea(
+        child: CalendarDatePicker(
+          initialDate: _date,
+          firstDate: DateTime(1900, 5),
+          lastDate: DateTime.now(),
+          onDateChanged: (date) {
+            _date = date;
+          },
+          selectableDayPredicate: _selectableDayPredicate,
+        ),
+      ),
+    );
+  }
+
+  bool _selectableDayPredicate(DateTime date) {
+    return date.weekday != 6 && date.weekday != 7;
+  }
+
+  void _save() {
+    if (_initialDate != _date) {
+      print(_date);
+    }
+    Navigator.pop(context);
+  }
+}
+```
+
+### Key CalendarDatePicker Properties
+
+- `initialDate` — Initially highlighted date when the picker is shown.
+- `firstDate` and `lastDate` — Allowed date range for selection.
+- `onDateChanged` — Callback triggered when the selected date changes.
+- `selectableDayPredicate` — Function to enable or disable specific days.
+
 ## Resources
 
 - [Flutter desde Cero: Guía Completa Arquitectura Limpia](https://www.udemy.com/course/flutter-desde-cero-darwin-morocho/) - A comprehensive Flutter course by Darwin Morocho that covers clean architecture principles and modern Flutter development practices. This project is developed as part of this learning course.
