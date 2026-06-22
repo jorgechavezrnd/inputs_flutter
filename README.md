@@ -403,6 +403,47 @@ TextField(
 )
 ```
 
+## CheckBox Example
+
+In `check_box_page.dart`, a `Checkbox` is used together with a local boolean state (`_checked`) to control whether a button is enabled.
+
+The `onChanged` callback updates state with `setState`, and the `MaterialButton` uses `_checked ? () {} : null` so the button stays disabled until the user accepts the checkbox.
+
+```dart
+class _CheckBoxPageState extends State<CheckBoxPage> {
+  bool _checked = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(15),
+          child: Column(
+            children: [
+              Checkbox(
+                value: _checked,
+                onChanged: (value) {
+                  if (value != null) {
+                    setState(() {
+                      _checked = value;
+                    });
+                  }
+                },
+              ),
+              MaterialButton(
+                onPressed: _checked ? () {} : null,
+                child: const Text('Next'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+```
+
 ## Resources
 
 - [Flutter desde Cero: Guía Completa Arquitectura Limpia](https://www.udemy.com/course/flutter-desde-cero-darwin-morocho/) - A comprehensive Flutter course by Darwin Morocho that covers clean architecture principles and modern Flutter development practices. This project is developed as part of this learning course.
