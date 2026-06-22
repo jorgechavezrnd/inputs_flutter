@@ -37,5 +37,10 @@ ThemeData getThemeData(BuildContext context) {
         borderRadius: BorderRadiusGeometry.circular(15),
       ),
     ),
+    radioTheme: RadioThemeData(
+      fillColor: WidgetStateProperty.all(
+        Colors.pinkAccent,
+      ),
+    ),
   );
 }

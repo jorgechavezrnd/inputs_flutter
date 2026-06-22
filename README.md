@@ -525,14 +525,26 @@ CheckboxListTile(
 
 ## Radio Example
 
-In `radio_page.dart`, `Radio` widgets are used to present mutually exclusive options where only one selection can be active at a time. The `RadioGroup` widget groups multiple `Radio` elements together and manages a shared `groupValue` to track the current selection.
+In `radio_page.dart`, `RadioListTile` widgets are used to present mutually exclusive options where only one selection can be active at a time. The `RadioGroup` widget groups multiple radio tiles together and manages a shared `groupValue` to track the current selection.
 
-State management uses `String?` properties (e.g., `_better` and `_gender`) to store the selected value. When a radio button is selected, the `onChanged` callback updates the state with `setState()`.
+State management uses `String?` properties (for example, `_better` and `_gender`) to store the selected value. When a radio option is selected, the `onChanged` callback updates the state with `setState()`.
 
 ```dart
 class _RadioPageState extends State<RadioPage> {
   String? _better;
   String? _gender;
+
+  void _onBetterChanged(String? value) {
+    setState(() {
+      _better = value;
+    });
+  }
+
+  void _onGenderChanged(String? value) {
+    setState(() {
+      _gender = value;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -545,28 +557,23 @@ class _RadioPageState extends State<RadioPage> {
             const Text('Witch is better?'),
             RadioGroup(
               groupValue: _better,
-              onChanged: (value) {
-                setState(() {
-                  _better = value;
-                });
-              },
+              onChanged: _onBetterChanged,
               child: const Column(
                 children: [
-                  Row(
-                    children: [
-                      Radio<String>(
-                        value: 'flutter',
-                      ),
-                      Text('flutter'),
-                    ],
+                  RadioListTile<String>(
+                    value: 'flutter',
+                    contentPadding: EdgeInsets.zero,
+                    visualDensity: VisualDensity.compact,
+                    dense: true,
+                    title: Text('flutter'),
+                    activeColor: Colors.black,
                   ),
-                  Row(
-                    children: [
-                      Radio<String>(
-                        value: 'react native',
-                      ),
-                      Text('react native'),
-                    ],
+                  RadioListTile<String>(
+                    value: 'react native',
+                    contentPadding: EdgeInsets.zero,
+                    visualDensity: VisualDensity.compact,
+                    dense: true,
+                    title: Text('react native'),
                   ),
                 ],
               ),
@@ -575,36 +582,29 @@ class _RadioPageState extends State<RadioPage> {
             const Text('What is your gender?'),
             RadioGroup(
               groupValue: _gender,
-              onChanged: (value) {
-                setState(() {
-                  _gender = value;
-                });
-              },
+              onChanged: _onGenderChanged,
               child: const Column(
                 children: [
-                  Row(
-                    children: [
-                      Radio<String>(
-                        value: 'male',
-                      ),
-                      Text('male'),
-                    ],
+                  RadioListTile<String>(
+                    value: 'male',
+                    contentPadding: EdgeInsets.zero,
+                    visualDensity: VisualDensity.compact,
+                    dense: true,
+                    title: Text('male'),
                   ),
-                  Row(
-                    children: [
-                      Radio<String>(
-                        value: 'female',
-                      ),
-                      Text('female'),
-                    ],
+                  RadioListTile<String>(
+                    value: 'female',
+                    contentPadding: EdgeInsets.zero,
+                    visualDensity: VisualDensity.compact,
+                    dense: true,
+                    title: Text('female'),
                   ),
-                  Row(
-                    children: [
-                      Radio<String>(
-                        value: 'other',
-                      ),
-                      Text('other'),
-                    ],
+                  RadioListTile<String>(
+                    value: 'other',
+                    contentPadding: EdgeInsets.zero,
+                    visualDensity: VisualDensity.compact,
+                    dense: true,
+                    title: Text('other'),
                   ),
                 ],
               ),
@@ -617,13 +617,56 @@ class _RadioPageState extends State<RadioPage> {
 }
 ```
 
+### RadioListTile Example
+
+`RadioListTile` combines a radio button with label content in a single widget, so it is cleaner than building a `Row` manually with `Radio` + `Text`.
+
+Key properties used in this example:
+- `value` — The value represented by this radio option.
+- `contentPadding` — Controls inner spacing of the tile.
+- `visualDensity` — Makes the tile more compact (`VisualDensity.compact`).
+- `dense` — Uses tighter vertical layout.
+- `title` — Label shown next to the radio control.
+- `activeColor` — Per-widget active color override (used in the `flutter` option).
+
+### Global Radio Style in app_theme.dart
+
+You can define a global style for all radio widgets using `radioTheme` inside `ThemeData`.
+
+```dart
+ThemeData getThemeData(BuildContext context) {
+  return ThemeData(
+    radioTheme: RadioThemeData(
+      fillColor: WidgetStateProperty.all(
+        Colors.pinkAccent,
+      ),
+    ),
+  );
+}
+```
+
+### Local Override in radio_page.dart
+
+Even with a global `radioTheme`, you can override style in a specific option. In this page, the `flutter` option overrides the active color locally:
+
+```dart
+RadioListTile<String>(
+  value: 'flutter',
+  contentPadding: EdgeInsets.zero,
+  visualDensity: VisualDensity.compact,
+  dense: true,
+  title: Text('flutter'),
+  activeColor: Colors.black,
+)
+```
+
 ### Key Radio Properties
 
 - `value` — The value this radio button represents (must match the type of `groupValue`).
 - `groupValue` — The currently selected value in the radio group (passed from parent).
-- `onChanged` — Callback triggered when this radio is selected.
+- `onChanged` — Callback triggered when a radio option is selected.
 
-Each `Radio<T>` is typically paired with a label (like `Text`) in a row. The `RadioGroup` widget wraps the radio buttons and manages the `groupValue` state, ensuring only one radio button is selected at a time.
+The `RadioGroup` widget wraps all options and manages the shared `groupValue`, ensuring only one option is selected at a time.
 
 ## Resources
 

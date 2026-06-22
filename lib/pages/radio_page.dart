@@ -11,6 +11,18 @@ class _RadioPageState extends State<RadioPage> {
   String? _better;
   String? _gender;
 
+  void _onBetterChanged(String? value) {
+    setState(() {
+      _better = value;
+    });
+  }
+
+  void _onGenderChanged(String? value) {
+    setState(() {
+      _gender = value;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -24,28 +36,23 @@ class _RadioPageState extends State<RadioPage> {
             ),
             RadioGroup(
               groupValue: _better,
-              onChanged: (value) {
-                setState(() {
-                  _better = value;
-                });
-              },
+              onChanged: _onBetterChanged,
               child: const Column(
                 children: [
-                  Row(
-                    children: [
-                      Radio<String>(
-                        value: 'flutter',
-                      ),
-                      Text('flutter'),
-                    ],
+                  RadioListTile<String>(
+                    value: 'flutter',
+                    contentPadding: EdgeInsets.zero,
+                    visualDensity: VisualDensity.compact,
+                    dense: true,
+                    title: Text('flutter'),
+                    activeColor: Colors.black,
                   ),
-                  Row(
-                    children: [
-                      Radio<String>(
-                        value: 'react native',
-                      ),
-                      Text('react native'),
-                    ],
+                  RadioListTile<String>(
+                    value: 'react native',
+                    contentPadding: EdgeInsets.zero,
+                    visualDensity: VisualDensity.compact,
+                    dense: true,
+                    title: Text('react native'),
                   ),
                 ],
               ),
@@ -56,36 +63,29 @@ class _RadioPageState extends State<RadioPage> {
             ),
             RadioGroup(
               groupValue: _gender,
-              onChanged: (value) {
-                setState(() {
-                  _gender = value;
-                });
-              },
+              onChanged: _onGenderChanged,
               child: const Column(
                 children: [
-                  Row(
-                    children: [
-                      Radio<String>(
-                        value: 'male',
-                      ),
-                      Text('male'),
-                    ],
+                  RadioListTile<String>(
+                    value: 'male',
+                    contentPadding: EdgeInsets.zero,
+                    visualDensity: VisualDensity.compact,
+                    dense: true,
+                    title: Text('male'),
                   ),
-                  Row(
-                    children: [
-                      Radio<String>(
-                        value: 'female',
-                      ),
-                      Text('female'),
-                    ],
+                  RadioListTile<String>(
+                    value: 'female',
+                    contentPadding: EdgeInsets.zero,
+                    visualDensity: VisualDensity.compact,
+                    dense: true,
+                    title: Text('female'),
                   ),
-                  Row(
-                    children: [
-                      Radio<String>(
-                        value: 'other',
-                      ),
-                      Text('other'),
-                    ],
+                  RadioListTile<String>(
+                    value: 'other',
+                    contentPadding: EdgeInsets.zero,
+                    visualDensity: VisualDensity.compact,
+                    dense: true,
+                    title: Text('other'),
                   ),
                 ],
               ),
