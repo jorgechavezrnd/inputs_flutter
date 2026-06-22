@@ -728,6 +728,54 @@ SwitchListTile(
 )
 ```
 
+## Slider Example
+
+In `slider_page.dart`, a `Slider` is used to select a numeric value in a range. The selected value is stored in a `double` state variable (`_value`) and updated with `setState()` inside `onChanged`.
+
+The example configures a range from `10` to `100`, uses `divisions: 90` for step-by-step values, and displays the current value with the `label` property.
+
+```dart
+class _SliderPageState extends State<SliderPage> {
+  double _value = 10;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(),
+      body: SafeArea(
+        child: SizedBox(
+          width: double.infinity,
+          child: Column(
+            children: [
+              Slider(
+                value: _value,
+                label: _value.toString(),
+                min: 10,
+                max: 100,
+                divisions: 90,
+                onChanged: (value) {
+                  setState(() {
+                    _value = value.floorToDouble();
+                  });
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+```
+
+### Key Slider Properties
+
+- `value` — Current slider position.
+- `min` and `max` — Lower and upper limits of the range.
+- `divisions` — Number of discrete intervals between `min` and `max`.
+- `label` — Text shown while dragging the slider thumb.
+- `onChanged` — Callback triggered when the value changes.
+
 ## Resources
 
 - [Flutter desde Cero: Guía Completa Arquitectura Limpia](https://www.udemy.com/course/flutter-desde-cero-darwin-morocho/) - A comprehensive Flutter course by Darwin Morocho that covers clean architecture principles and modern Flutter development practices. This project is developed as part of this learning course.
