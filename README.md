@@ -903,6 +903,65 @@ class _CalendarPageState extends State<CalendarPage> {
 - `onDateChanged` — Callback triggered when the selected date changes.
 - `selectableDayPredicate` — Function to enable or disable specific days.
 
+## CupertinoDatePicker Example
+
+In `cupertino_calendar_page.dart`, `CupertinoDatePicker` is used to select a date with an iOS-style picker. Unlike the Material `CalendarDatePicker`, it uses a scrollable wheel interface.
+
+The page initializes with a default date and updates the selected value every time the user scrolls the picker wheels via `onDateTimeChanged`.
+
+```dart
+class _CupertinoCalendarPageState extends State<CupertinoCalendarPage> {
+  late DateTime _date;
+
+  @override
+  void initState() {
+    super.initState();
+    _date = DateTime(2021);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        actions: [
+          IconButton(
+            onPressed: () {},
+            icon: const Icon(Icons.save),
+          ),
+        ],
+      ),
+      body: SafeArea(
+        child: Column(
+          children: [
+            SizedBox(
+              height: 200,
+              child: CupertinoDatePicker(
+                mode: CupertinoDatePickerMode.date,
+                minimumDate: DateTime(1900),
+                initialDateTime: _date,
+                maximumDate: DateTime.now(),
+                onDateTimeChanged: (date) {
+                  setState(() {
+                    _date = date;
+                  });
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+```
+
+### Key CupertinoDatePicker Properties
+
+- `mode` — Picker mode: `CupertinoDatePickerMode.date`, `.time`, or `.dateAndTime`.
+- `initialDateTime` — Initially selected date/time when the picker is shown.
+- `minimumDate` and `maximumDate` — Allowed date range for selection.
+- `onDateTimeChanged` — Callback triggered when the picker value changes.
+
 ## Resources
 
 - [Flutter desde Cero: Guía Completa Arquitectura Limpia](https://www.udemy.com/course/flutter-desde-cero-darwin-morocho/) - A comprehensive Flutter course by Darwin Morocho that covers clean architecture principles and modern Flutter development practices. This project is developed as part of this learning course.
