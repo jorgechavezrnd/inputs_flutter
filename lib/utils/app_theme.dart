@@ -50,5 +50,17 @@ ThemeData getThemeData(BuildContext context) {
         Colors.amber.shade900,
       ),
     ),
+    sliderTheme: SliderThemeData(
+      trackHeight: 15,
+      activeTrackColor: Colors.pinkAccent,
+      thumbColor: Colors.pink,
+      overlayColor: Colors.pink.withValues(alpha: 0.1),
+      valueIndicatorColor: Colors.redAccent,
+      inactiveTrackColor: Colors.pinkAccent.withValues(alpha: 0.2),
+      inactiveTickMarkColor: Colors.white54,
+      thumbShape: const RoundSliderThumbShape(
+        enabledThumbRadius: 15,
+      ),
+    ),
   );
 }

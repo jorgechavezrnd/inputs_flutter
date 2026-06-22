@@ -780,6 +780,53 @@ class _SliderPageState extends State<SliderPage> {
 }
 ```
 
+### Global Slider Style in app_theme.dart
+
+You can define a global style for all sliders using `sliderTheme` inside `ThemeData`.
+
+```dart
+ThemeData getThemeData(BuildContext context) {
+  return ThemeData(
+    sliderTheme: SliderThemeData(
+      trackHeight: 15,
+      activeTrackColor: Colors.pinkAccent,
+      thumbColor: Colors.pink,
+      overlayColor: Colors.pink.withValues(alpha: 0.1),
+      valueIndicatorColor: Colors.redAccent,
+      inactiveTrackColor: Colors.pinkAccent.withValues(alpha: 0.2),
+      inactiveTickMarkColor: Colors.white54,
+      thumbShape: const RoundSliderThumbShape(
+        enabledThumbRadius: 15,
+      ),
+    ),
+  );
+}
+```
+
+### Local Override in slider_page.dart
+
+Even with a global `sliderTheme`, you can override style for a specific slider. In this page, one slider overrides theme values using a local `SliderTheme` wrapper and `thumbColor` directly in the widget.
+
+```dart
+SliderTheme(
+  data: const SliderThemeData(
+    trackHeight: 4,
+  ),
+  child: Slider(
+    value: _value2,
+    thumbColor: Colors.amber,
+    min: 0,
+    max: 10,
+    divisions: 10,
+    onChanged: (value) {
+      setState(() {
+        _value2 = value.floorToDouble();
+      });
+    },
+  ),
+)
+```
+
 ### Key Slider Properties
 
 - `value` — Current slider position.
