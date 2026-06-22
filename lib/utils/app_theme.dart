@@ -1,13 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:inputs/utils/material_color_generator.dart';
 
 ThemeData getThemeData(BuildContext context) {
   return ThemeData(
-    primarySwatch: generateMaterialColor(
-      const Color(0xFF00C853),
-    ),
     colorScheme: const ColorScheme.light(
-      primary: Colors.blueAccent,
+      primary: Color.fromARGB(255, 13, 56, 247),
     ),
     hintColor: Colors.black,
     inputDecorationTheme: const InputDecorationTheme(
@@ -26,6 +22,20 @@ ThemeData getThemeData(BuildContext context) {
       enabledBorder: OutlineInputBorder(
         borderSide: BorderSide(width: 2),
       ),
-    )
+    ),
+    checkboxTheme: CheckboxThemeData(
+      fillColor: WidgetStateProperty.all(
+        Colors.pinkAccent,
+      ),
+      checkColor: WidgetStateProperty.all(
+        Colors.white,
+      ),
+      overlayColor: WidgetStateProperty.all(
+        Colors.blueGrey.withValues(alpha: 0.2),
+      ),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadiusGeometry.circular(15),
+      ),
+    ),
   );
 }

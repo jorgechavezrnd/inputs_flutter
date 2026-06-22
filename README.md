@@ -444,6 +444,54 @@ class _CheckBoxPageState extends State<CheckBoxPage> {
 }
 ```
 
+### Global CheckBox Style in app_theme.dart
+
+You can define a global style for all checkboxes using `checkboxTheme` inside `ThemeData`.
+
+```dart
+ThemeData getThemeData(BuildContext context) {
+  return ThemeData(
+    checkboxTheme: CheckboxThemeData(
+      fillColor: WidgetStateProperty.all(
+        Colors.pinkAccent,
+      ),
+      checkColor: WidgetStateProperty.all(
+        Colors.white,
+      ),
+      overlayColor: WidgetStateProperty.all(
+        Colors.blueGrey.withValues(alpha: 0.2),
+      ),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadiusGeometry.circular(15),
+      ),
+    ),
+  );
+}
+```
+
+### Local Override in check_box_page.dart
+
+Even with a global `checkboxTheme`, you can override style on a specific `Checkbox` by providing properties directly in that widget.
+
+```dart
+Checkbox(
+  value: _checked,
+  fillColor: WidgetStateProperty.all(
+    Colors.blue,
+  ),
+  shape: RoundedRectangleBorder(
+    borderRadius: BorderRadiusGeometry.circular(5),
+  ),
+  onChanged: (value) {
+    if (value != null) {
+      setState(() {
+        _checked = value;
+      });
+    }
+  },
+)
+```
+
 ## Resources
 
 - [Flutter desde Cero: Guía Completa Arquitectura Limpia](https://www.udemy.com/course/flutter-desde-cero-darwin-morocho/) - A comprehensive Flutter course by Darwin Morocho that covers clean architecture principles and modern Flutter development practices. This project is developed as part of this learning course.

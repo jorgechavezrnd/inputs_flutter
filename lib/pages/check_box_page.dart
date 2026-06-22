@@ -36,7 +36,22 @@ with desktop publishing software including versions of Lorem Ipsum.
                   value: _checked,
                   onChanged: (value) {
                     if (value != null) {
-                      print('🥶 $value');
+                      setState(() {
+                        _checked = value;
+                      });
+                    }
+                  },
+                ),
+                Checkbox(
+                  value: _checked,
+                  fillColor: WidgetStateProperty.all(
+                    Colors.blue,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadiusGeometry.circular(5),
+                  ),
+                  onChanged: (value) {
+                    if (value != null) {
                       setState(() {
                         _checked = value;
                       });
